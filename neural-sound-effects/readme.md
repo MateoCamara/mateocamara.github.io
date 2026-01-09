@@ -8,7 +8,7 @@ Neural Audio Synthesis is dedicated to generating sound through generative neura
 
 ## Github to the Llama-3 for reviewing
 
-The link to the repository is: [SOTA.AI([https://github.com/MateoCamara/arXiv-LLM-Classification](https://github.com/MateoCamara/sota.ai)) 
+The link to the repository is: [SOTA.AI]([https://github.com/MateoCamara/arXiv-LLM-Classification](https://github.com/MateoCamara/sota.ai)) 
 
 ## Form for adding missed articles
 
