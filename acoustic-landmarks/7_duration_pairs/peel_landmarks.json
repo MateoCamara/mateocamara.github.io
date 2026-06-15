@@ -1,0 +1,22 @@
+[
+  {
+    "type": "Sr",
+    "time": 0.14,
+    "name": "p(1)"
+  },
+  {
+    "type": "V",
+    "time": 0.31,
+    "name": "i"
+  },
+  {
+    "type": "V",
+    "time": 0.53,
+    "name": "i"
+  },
+  {
+    "type": "G",
+    "time": 0.715,
+    "name": "l"
+  }
+]

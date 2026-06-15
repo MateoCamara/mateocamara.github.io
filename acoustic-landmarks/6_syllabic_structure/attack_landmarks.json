@@ -1,0 +1,32 @@
+[
+  {
+    "type": "V",
+    "time": 0.16,
+    "name": "ʌ"
+  },
+  {
+    "type": "Sc",
+    "time": 0.32,
+    "name": "t(0)"
+  },
+  {
+    "type": "Sr",
+    "time": 0.38,
+    "name": "t(1)"
+  },
+  {
+    "type": "V",
+    "time": 0.55,
+    "name": "æ"
+  },
+  {
+    "type": "Sc",
+    "time": 0.71,
+    "name": "k(0)"
+  },
+  {
+    "type": "Sr",
+    "time": 0.725,
+    "name": "k(1)"
+  }
+]

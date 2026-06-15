@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pink Trombone - Acoustic Landmark Analysis</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #eee;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            color: #888;
+            font-size: 1.2em;
+        }
+
+        .legend {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin: 30px 0;
+            padding: 20px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 10px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9em;
+        }
+
+        .legend-color {
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+        }
+
+        .category {
+            margin-bottom: 50px;
+        }
+
+        .category-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #333;
+        }
+
+        .category-number {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .category-title {
+            font-size: 1.5em;
+        }
+
+        .category-description {
+            color: #888;
+            font-size: 0.95em;
+        }
+
+        .words-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(600px, 1fr));
+            gap: 25px;
+        }
+
+        .word-card {
+            background: rgba(255,255,255,0.03);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .word-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .word-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 20px;
+            background: rgba(255,255,255,0.05);
+        }
+
+        .word-title {
+            font-size: 1.4em;
+            font-weight: bold;
+        }
+
+        .word-title.long-vowel {
+            color: #f39c12;
+        }
+
+        .word-title.long-vowel::after {
+            content: ' (2x duration)';
+            font-size: 0.6em;
+            color: #888;
+        }
+
+        .word-duration {
+            color: #888;
+            font-size: 0.9em;
+        }
+
+        .audio-player {
+            padding: 15px 20px;
+            background: rgba(0,0,0,0.2);
+        }
+
+        .audio-player audio {
+            width: 100%;
+            height: 40px;
+        }
+
+        .visualizations {
+            padding: 15px;
+        }
+
+        .viz-container {
+            margin-bottom: 15px;
+        }
+
+        .viz-label {
+            font-size: 0.85em;
+            color: #888;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .viz-container img {
+            width: 100%;
+            border-radius: 8px;
+            background: white;
+        }
+
+        .landmarks-info {
+            padding: 15px 20px;
+            background: rgba(255,255,255,0.02);
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .landmarks-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .landmark-badge {
+            padding: 4px 10px;
+            border-radius: 15px;
+            font-size: 0.85em;
+            font-weight: 500;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: #666;
+            margin-top: 50px;
+            border-top: 1px solid #333;
+        }
+
+        @media (max-width: 700px) {
+            .words-grid {
+                grid-template-columns: 1fr;
+            }
+
+            h1 {
+                font-size: 1.8em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Pink Trombone Acoustic Landmark Analysis</h1>
+            <p class="subtitle">Synthesized speech with automatic landmark detection</p>
+        </header>
+
+        <div class="legend">
+            <div class="legend-item">
+                <div class="legend-color" style="background: #2ecc71"></div>
+                <span>V - Vowel</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background: #e74c3c"></div>
+                <span>Sc/Sr - Stop closure/release</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background: #3498db"></div>
+                <span>Fc/Fr - Fricative closure/release</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background: #9b59b6"></div>
+                <span>Nc/Nr - Nasal closure/release</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background: #f39c12"></div>
+                <span>G - Glide</span>
+            </div>
+        </div>
+
+        <div id="categories"></div>
+
+        <footer>
+            <p>Generated with Pink Trombone vocal tract synthesizer</p>
+            <p>Landmark detection based on phoneme articulation analysis</p>
+        </footer>
+    </div>
+
+    <script>
+        const categoryDescriptions = {
+            '1_stop_consonants': 'Closure and release landmarks for stop consonants (p, t, k, b, d, g)',
+            '2_fricatives': 'Onset and offset of frication (s, z, f, v)',
+            '3_nasals': 'Nasal coupling landmarks (m, n, ŋ)',
+            '4_affricates': 'Compound landmarks for affricates (ch, j)',
+            '5_vowels': 'Vowel extrema landmarks',
+            '6_syllabic_structure': 'Stress and prosodic organization',
+            '7_duration_pairs': 'Vowel length contrasts (long vs short vowels)',
+            '8_diphthongs_ai': 'Diphthong /aɪ/ — gliding from open to close front',
+            '9_diphthongs_au': 'Diphthong /aʊ/ — gliding from open to close back',
+            '10_diphthongs_oi': 'Diphthong /ɔɪ/ — gliding from open-mid back to close front'
+        };
+
+        const landmarkColors = {
+            'V': '#2ecc71',
+            'Sc': '#e74c3c',
+            'Sr': '#c0392b',
+            'Fc': '#3498db',
+            'Fr': '#2980b9',
+            'Nc': '#9b59b6',
+            'Nr': '#8e44ad',
+            'G': '#f39c12'
+        };
+
+        // Embedded metadata (no fetch needed - works offline)
+        const METADATA = {"1_stop_consonants":{"name":"1_stop_consonants","words":[{"word":"cat","duration":0.76,"landmarks":[{"type":"Sr","time":0.115,"name":"k(1)"},{"type":"V","time":0.28,"name":"æ"},{"type":"Sc","time":0.44,"name":"t(0)"},{"type":"Sr","time":0.5,"name":"t(1)"}],"is_long_vowel":false},{"word":"tub","duration":0.73,"landmarks":[{"type":"Sr","time":0.154,"name":"t(1)"},{"type":"V","time":0.324,"name":"ʌ"},{"type":"Sc","time":0.484,"name":"b(0)"},{"type":"Sr","time":0.524,"name":"b(1)"}],"is_long_vowel":false},{"word":"pat","duration":0.78,"landmarks":[{"type":"Sr","time":0.134,"name":"p(1)"},{"type":"V","time":0.304,"name":"æ"},{"type":"Sc","time":0.464,"name":"t(0)"},{"type":"Sr","time":0.524,"name":"t(1)"}],"is_long_vowel":false},{"word":"tap","duration":0.72,"landmarks":[{"type":"Sr","time":0.148,"name":"t(1)"},{"type":"V","time":0.318,"name":"æ"},{"type":"Sc","time":0.478,"name":"p(0)"},{"type":"Sr","time":0.518,"name":"p(1)"}],"is_long_vowel":false},{"word":"bat","duration":0.78,"landmarks":[{"type":"Sr","time":0.134,"name":"b(1)"},{"type":"V","time":0.304,"name":"æ"},{"type":"Sc","time":0.464,"name":"t(0)"},{"type":"Sr","time":0.524,"name":"t(1)"}],"is_long_vowel":false},{"word":"dip","duration":0.73,"landmarks":[{"type":"Sr","time":0.154,"name":"d(1)"},{"type":"V","time":0.324,"name":"ɪ"},{"type":"Sc","time":0.484,"name":"p(0)"},{"type":"Sr","time":0.524,"name":"p(1)"}],"is_long_vowel":false},{"word":"gap","duration":0.71,"landmarks":[{"type":"Sr","time":0.138,"name":"g(1)"},{"type":"V","time":0.308,"name":"æ"},{"type":"Sc","time":0.468,"name":"p(0)"},{"type":"Sr","time":0.508,"name":"p(1)"}],"is_long_vowel":false}]},"2_fricatives":{"name":"2_fricatives","words":[{"word":"sip","duration":0.76,"landmarks":[{"type":"Fr","time":0.2,"name":"s]"},{"type":"V","time":0.36,"name":"ɪ"},{"type":"Sc","time":0.52,"name":"p(0)"},{"type":"Sr","time":0.56,"name":"p(1)"}],"is_long_vowel":false},{"word":"zip","duration":0.68,"landmarks":[{"type":"Fr","time":0.116,"name":"z]"},{"type":"V","time":0.276,"name":"ɪ"},{"type":"Sc","time":0.436,"name":"p(0)"},{"type":"Sr","time":0.476,"name":"p(1)"}],"is_long_vowel":false},{"word":"fan","duration":0.74,"landmarks":[{"type":"Fr","time":0.12,"name":"f]"},{"type":"V","time":0.28,"name":"æ"},{"type":"Nc","time":0.44,"name":"n"},{"type":"Nr","time":0.493,"name":"n]"}],"is_long_vowel":false},{"word":"van","duration":0.74,"landmarks":[{"type":"Fr","time":0.12,"name":"v]"},{"type":"V","time":0.28,"name":"æ"},{"type":"Nc","time":0.44,"name":"n"},{"type":"Nr","time":0.493,"name":"n]"}],"is_long_vowel":false},{"word":"see","duration":0.66,"landmarks":[{"type":"Fr","time":0.188,"name":"s]"},{"type":"V","time":0.348,"name":"i"}],"is_long_vowel":false},{"word":"zoo","duration":0.59,"landmarks":[{"type":"Fr","time":0.116,"name":"z]"},{"type":"V","time":0.276,"name":"u"}],"is_long_vowel":false}]},"3_nasals":{"name":"3_nasals","words":[{"word":"mat","duration":0.76,"landmarks":[{"type":"Nr","time":0.115,"name":"m]"},{"type":"V","time":0.275,"name":"æ"},{"type":"Sc","time":0.435,"name":"t(0)"},{"type":"Sr","time":0.495,"name":"t(1)"}],"is_long_vowel":false},{"word":"man","duration":0.73,"landmarks":[{"type":"Nr","time":0.109,"name":"m]"},{"type":"V","time":0.269,"name":"æ"},{"type":"Nc","time":0.429,"name":"n"},{"type":"Nr","time":0.482,"name":"n]"}],"is_long_vowel":false},{"word":"net","duration":0.79,"landmarks":[{"type":"Nr","time":0.147,"name":"n]"},{"type":"V","time":0.307,"name":"ɛ"},{"type":"Sc","time":0.467,"name":"t(0)"},{"type":"Sr","time":0.527,"name":"t(1)"}],"is_long_vowel":false},{"word":"sing","duration":0.83,"landmarks":[{"type":"Fr","time":0.194,"name":"s]"},{"type":"V","time":0.354,"name":"ɪ"},{"type":"Nc","time":0.514,"name":"ŋ(0)"},{"type":"Sc","time":0.564,"name":"ŋ(0)]"},{"type":"Sr","time":0.574,"name":"ŋ(1)"},{"type":"Nr","time":0.584,"name":"ŋ(1)]"}],"is_long_vowel":false}]},"4_affricates":{"name":"4_affricates","words":[{"word":"chip","duration":0.67,"landmarks":[{"type":"Fr","time":0.11,"name":"ʧ]"},{"type":"V","time":0.27,"name":"ɪ"},{"type":"Sc","time":0.43,"name":"p(0)"},{"type":"Sr","time":0.47,"name":"p(1)"}],"is_long_vowel":false},{"word":"jam","duration":0.73,"landmarks":[{"type":"G","time":0.119,"name":"ʤ"},{"type":"V","time":0.304,"name":"æ"},{"type":"Nc","time":0.464,"name":"m"},{"type":"Nr","time":0.479,"name":"m]"}],"is_long_vowel":false},{"word":"truth","duration":0.74,"landmarks":[{"type":"Sr","time":0.154,"name":"t(1)"},{"type":"G","time":0.194,"name":"ɹ"},{"type":"V","time":0.284,"name":"u"},{"type":"Fc","time":0.444,"name":"θ"},{"type":"Fr","time":0.494,"name":"θ]"}],"is_long_vowel":false}]},"5_vowels":{"name":"5_vowels","words":[{"word":"butter","duration":0.82,"landmarks":[{"type":"Sr","time":0.14,"name":"b(1)"},{"type":"V","time":0.31,"name":"ʌ"},{"type":"Sc","time":0.47,"name":"t(0)"},{"type":"Sr","time":0.53,"name":"t(1)"},{"type":"G","time":0.57,"name":"ɚ"}],"is_long_vowel":false},{"word":"see","duration":0.67,"landmarks":[{"type":"Fr","time":0.2,"name":"s]"},{"type":"V","time":0.36,"name":"i"}],"is_long_vowel":false},{"word":"say","duration":0.76,"landmarks":[{"type":"Fr","time":0.188,"name":"s]"},{"type":"V","time":0.348,"name":"e"},{"type":"G","time":0.508,"name":"j"}],"is_long_vowel":false},{"word":"sat","duration":0.83,"landmarks":[{"type":"Fr","time":0.194,"name":"s]"},{"type":"V","time":0.354,"name":"æ"},{"type":"Sc","time":0.514,"name":"t(0)"},{"type":"Sr","time":0.574,"name":"t(1)"}],"is_long_vowel":false},{"word":"spa","duration":0.81,"landmarks":[{"type":"Fr","time":0.194,"name":"s]"},{"type":"Sc","time":0.294,"name":"p(0)"},{"type":"Sr","time":0.334,"name":"p(1)"},{"type":"V","time":0.504,"name":"ɑ"}],"is_long_vowel":false},{"word":"law","duration":0.61,"landmarks":[{"type":"G","time":0.119,"name":"l"},{"type":"V","time":0.304,"name":"ɔ"}],"is_long_vowel":false},{"word":"too","duration":0.64,"landmarks":[{"type":"Sr","time":0.16,"name":"t(1)"},{"type":"V","time":0.33,"name":"u"}],"is_long_vowel":false}]},"6_syllabic_structure":{"name":"6_syllabic_structure","words":[{"word":"attack","duration":0.89,"landmarks":[{"type":"V","time":0.16,"name":"ʌ"},{"type":"Sc","time":0.32,"name":"t(0)"},{"type":"Sr","time":0.38,"name":"t(1)"},{"type":"V","time":0.55,"name":"æ"},{"type":"Sc","time":0.71,"name":"k(0)"},{"type":"Sr","time":0.725,"name":"k(1)"}],"is_long_vowel":false},{"word":"about","duration":1.15,"landmarks":[{"type":"V","time":0.154,"name":"ʌ"},{"type":"Sc","time":0.314,"name":"b(0)"},{"type":"Sr","time":0.354,"name":"b(1)"},{"type":"V","time":0.524,"name":"a"},{"type":"G","time":0.709,"name":"w"},{"type":"Sc","time":0.834,"name":"t(0)"},{"type":"Sr","time":0.894,"name":"t(1)"}],"is_long_vowel":false},{"word":"permit","duration":0.87,"landmarks":[{"type":"Sr","time":0.14,"name":"p(1)"},{"type":"G","time":0.18,"name":"ɚ"},{"type":"Nc","time":0.21,"name":"m"},{"type":"Nr","time":0.225,"name":"m]"},{"type":"V","time":0.385,"name":"ɪ"},{"type":"Sc","time":0.545,"name":"t(0)"},{"type":"Sr","time":0.605,"name":"t(1)"}],"is_long_vowel":false}]},"7_duration_pairs":{"name":"7_duration_pairs","words":[{"word":"beat","duration":1.01,"landmarks":[{"type":"Sr","time":0.14,"name":"b(1)"},{"type":"V","time":0.31,"name":"i"},{"type":"V","time":0.53,"name":"i"},{"type":"Sc","time":0.69,"name":"t(0)"},{"type":"Sr","time":0.75,"name":"t(1)"}],"is_long_vowel":true},{"word":"bit","duration":0.79,"landmarks":[{"type":"Sr","time":0.14,"name":"b(1)"},{"type":"V","time":0.31,"name":"ɪ"},{"type":"Sc","time":0.47,"name":"t(0)"},{"type":"Sr","time":0.53,"name":"t(1)"}],"is_long_vowel":false},{"word":"seat","duration":1.05,"landmarks":[{"type":"Fr","time":0.194,"name":"s]"},{"type":"V","time":0.354,"name":"i"},{"type":"V","time":0.574,"name":"i"},{"type":"Sc","time":0.734,"name":"t(0)"},{"type":"Sr","time":0.794,"name":"t(1)"}],"is_long_vowel":true},{"word":"sit","duration":0.83,"landmarks":[{"type":"Fr","time":0.194,"name":"s]"},{"type":"V","time":0.354,"name":"ɪ"},{"type":"Sc","time":0.514,"name":"t(0)"},{"type":"Sr","time":0.574,"name":"t(1)"}],"is_long_vowel":false},{"word":"leak","duration":0.86,"landmarks":[{"type":"G","time":0.119,"name":"l"},{"type":"V","time":0.304,"name":"i"},{"type":"V","time":0.524,"name":"i"},{"type":"Sc","time":0.684,"name":"k(0)"},{"type":"Sr","time":0.699,"name":"k(1)"}],"is_long_vowel":true},{"word":"lick","duration":0.64,"landmarks":[{"type":"G","time":0.119,"name":"l"},{"type":"V","time":0.304,"name":"ɪ"},{"type":"Sc","time":0.464,"name":"k(0)"},{"type":"Sr","time":0.479,"name":"k(1)"}],"is_long_vowel":false},{"word":"peel","duration":0.99,"landmarks":[{"type":"Sr","time":0.14,"name":"p(1)"},{"type":"V","time":0.31,"name":"i"},{"type":"V","time":0.53,"name":"i"},{"type":"G","time":0.715,"name":"l"}],"is_long_vowel":true},{"word":"pill","duration":0.77,"landmarks":[{"type":"Sr","time":0.14,"name":"p(1)"},{"type":"V","time":0.31,"name":"ɪ"},{"type":"G","time":0.495,"name":"l"}],"is_long_vowel":false},{"word":"sheep","duration":0.93,"landmarks":[{"type":"Fr","time":0.144,"name":"ʃ]"},{"type":"V","time":0.304,"name":"i"},{"type":"V","time":0.524,"name":"i"},{"type":"Sc","time":0.684,"name":"p(0)"},{"type":"Sr","time":0.724,"name":"p(1)"}],"is_long_vowel":true},{"word":"ship","duration":0.71,"landmarks":[{"type":"Fr","time":0.144,"name":"ʃ]"},{"type":"V","time":0.304,"name":"ɪ"},{"type":"Sc","time":0.464,"name":"p(0)"},{"type":"Sr","time":0.504,"name":"p(1)"}],"is_long_vowel":false}]},"8_diphthongs_ai":{"name":"8_diphthongs_ai","words":[{"word":"time","duration":0.86,"landmarks":[{"type":"Sr","time":0.16,"name":"t(1)"},{"type":"V","time":0.33,"name":"a"},{"type":"G","time":0.49,"name":"j"},{"type":"Nc","time":0.59,"name":"m"},{"type":"Nr","time":0.605,"name":"m]"}],"is_long_vowel":false},{"word":"buy","duration":0.71,"landmarks":[{"type":"Sr","time":0.128,"name":"b(1)"},{"type":"V","time":0.298,"name":"a"},{"type":"G","time":0.458,"name":"j"}],"is_long_vowel":false},{"word":"ride","duration":0.69,"landmarks":[{"type":"G","time":0.024,"name":"ɹ"},{"type":"V","time":0.114,"name":"a"},{"type":"G","time":0.274,"name":"j"},{"type":"Sc","time":0.374,"name":"d(0)"},{"type":"Sr","time":0.434,"name":"d(1)"}],"is_long_vowel":false}]},"9_diphthongs_au":{"name":"9_diphthongs_au","words":[{"word":"now","duration":0.77,"landmarks":[{"type":"Nr","time":0.153,"name":"n]"},{"type":"V","time":0.313,"name":"a"},{"type":"G","time":0.498,"name":"w"}],"is_long_vowel":false},{"word":"house","duration":0.96,"landmarks":[{"type":"G","time":0.119,"name":"h"},{"type":"V","time":0.304,"name":"a"},{"type":"G","time":0.489,"name":"w"},{"type":"Fc","time":0.614,"name":"s"},{"type":"Fr","time":0.714,"name":"s]"}],"is_long_vowel":false},{"word":"loud","duration":0.94,"landmarks":[{"type":"G","time":0.125,"name":"l"},{"type":"V","time":0.31,"name":"a"},{"type":"G","time":0.495,"name":"w"},{"type":"Sc","time":0.62,"name":"d(0)"},{"type":"Sr","time":0.68,"name":"d(1)"}],"is_long_vowel":false}]},"10_diphthongs_oi":{"name":"10_diphthongs_oi","words":[{"word":"boy","duration":0.72,"landmarks":[{"type":"Sr","time":0.14,"name":"b(1)"},{"type":"V","time":0.31,"name":"ɔ"},{"type":"G","time":0.47,"name":"j"}],"is_long_vowel":false},{"word":"choice","duration":0.88,"landmarks":[{"type":"Fr","time":0.11,"name":"ʧ]"},{"type":"V","time":0.27,"name":"ɔ"},{"type":"G","time":0.43,"name":"j"},{"type":"Fc","time":0.53,"name":"s"},{"type":"Fr","time":0.63,"name":"s]"}],"is_long_vowel":false},{"word":"toy","duration":0.74,"landmarks":[{"type":"Sr","time":0.16,"name":"t(1)"},{"type":"V","time":0.33,"name":"ɔ"},{"type":"G","time":0.49,"name":"j"}],"is_long_vowel":false}]}};
+
+        async function loadData() {
+            return METADATA;
+        }
+
+        function createWordCard(word, categoryName) {
+            const isLongVowel = word.is_long_vowel;
+
+            const landmarkBadges = word.landmarks.map(lm => {
+                const color = landmarkColors[lm.type] || '#95a5a6';
+                return `<span class="landmark-badge" style="background: ${color}; color: white">${lm.type} @ ${lm.time.toFixed(2)}s</span>`;
+            }).join('');
+
+            return `
+                <div class="word-card">
+                    <div class="word-header">
+                        <span class="word-title ${isLongVowel ? 'long-vowel' : ''}">${word.word}</span>
+                        <span class="word-duration">${word.duration}s</span>
+                    </div>
+                    <div class="audio-player">
+                        <audio controls>
+                            <source src="${categoryName}/${word.word}.wav" type="audio/wav">
+                        </audio>
+                    </div>
+                    <div class="visualizations">
+                        <div class="viz-container">
+                            <div class="viz-label">Waveform</div>
+                            <img src="${categoryName}/${word.word}_waveform.png" alt="Waveform for ${word.word}">
+                        </div>
+                        <div class="viz-container">
+                            <div class="viz-label">Spectrogram with Landmarks</div>
+                            <img src="${categoryName}/${word.word}_spectrogram.png" alt="Spectrogram for ${word.word}">
+                        </div>
+                    </div>
+                    <div class="landmarks-info">
+                        <div class="landmarks-list">
+                            ${landmarkBadges || '<span style="color: #666">No landmarks</span>'}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function createCategory(categoryName, categoryData, index) {
+            const description = categoryDescriptions[categoryName] || '';
+            const displayName = categoryName.replace(/^\d+_/, '').replace(/_/g, ' ');
+
+            const wordCards = categoryData.words.map(word =>
+                createWordCard(word, categoryName)
+            ).join('');
+
+            return `
+                <div class="category">
+                    <div class="category-header">
+                        <div class="category-number">${index + 1}</div>
+                        <div>
+                            <div class="category-title">${displayName}</div>
+                            <div class="category-description">${description}</div>
+                        </div>
+                    </div>
+                    <div class="words-grid">
+                        ${wordCards}
+                    </div>
+                </div>
+            `;
+        }
+
+        async function init() {
+            const data = await loadData();
+            const categoriesContainer = document.getElementById('categories');
+
+            const sortedCategories = Object.entries(data).sort((a, b) =>
+                a[0].localeCompare(b[0])
+            );
+
+            const html = sortedCategories.map(([name, catData], index) =>
+                createCategory(name, catData, index)
+            ).join('');
+
+            categoriesContainer.innerHTML = html;
+        }
+
+        init();
+    </script>
+</body>
+</html>

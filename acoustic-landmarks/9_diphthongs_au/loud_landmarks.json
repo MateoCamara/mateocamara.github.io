@@ -1,0 +1,27 @@
+[
+  {
+    "type": "G",
+    "time": 0.125,
+    "name": "l"
+  },
+  {
+    "type": "V",
+    "time": 0.31,
+    "name": "a"
+  },
+  {
+    "type": "G",
+    "time": 0.495,
+    "name": "w"
+  },
+  {
+    "type": "Sc",
+    "time": 0.62,
+    "name": "d(0)"
+  },
+  {
+    "type": "Sr",
+    "time": 0.68,
+    "name": "d(1)"
+  }
+]
