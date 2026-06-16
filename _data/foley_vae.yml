@@ -1,0 +1,118 @@
+regen:
+  title: "Reconstructions"
+  note: "Footstep Foley recordings on different surfaces, each passed through the VAE and reconstructed."
+  base: "/foley-vae"
+  columns:
+    - "Original"
+    - "Reconstructed"
+  rows:
+    - label: "Wood 1"
+      files:
+        - "github_samples3/original/SNEAK_HW2_FNM_ST_02-05_WALK_KMR81.R.wav"
+        - "github_samples3/reconstruido/SNEAK_HW2_FNM_ST_02-05_WALK_KMR81.R.wav"
+    - label: "Wood 2"
+      files:
+        - "github_samples3/original/HEEL_HW5 DOCK_05-06_WALK_416.L.wav"
+        - "github_samples3/reconstruido/HEEL_HW5 DOCK_05-06_WALK_416.L.wav"
+    - label: "Metal 1"
+      files:
+        - "github_samples3/original/HEEL_METAL1_05-04_WALK_KMR81.R.wav"
+        - "github_samples3/reconstruido/HEEL_METAL1_05-04_WALK_KMR81.R.wav"
+    - label: "Metal 2"
+      files:
+        - "github_samples3/original/SNEAK_GRATE_07-07_WALK_KMR81.R.wav"
+        - "github_samples3/reconstruido/SNEAK_GRATE_07-07_WALK_416.L.wav"
+    - label: "Stone 1"
+      files:
+        - "github_samples3/original/DRESS_ASPH_06-04_WALK_KMR81.R.wav"
+        - "github_samples3/reconstruido/DRESS_ASPH_06-04_WALK_KMR81.R.wav"
+    - label: "Stone 2"
+      files:
+        - "github_samples3/original/FLAT_MARBLE_08-06_WALK_416.L.wav"
+        - "github_samples3/reconstruido/FLAT_MARBLE_08-06_WALK_KMR81.R.wav"
+    - label: "Fabric 1"
+      files:
+        - "github_samples3/original/BOOT_CARP1_19-04_WALK_KMR81.R.wav"
+        - "github_samples3/reconstruido/BOOT_CARP1_19-04_WALK_KMR81.R.wav"
+    - label: "Fabric 2"
+      files:
+        - "github_samples3/original/HEEL_CARP1_06-05_WALK_416.L.wav"
+        - "github_samples3/reconstruido/HEEL_CARP1_06-05_WALK_416.L.wav"
+    - label: "Earth 1"
+      files:
+        - "github_samples3/original/BOOT_GRASS_WALK_416.L.wav"
+        - "github_samples3/reconstruido/BOOT_GRASS_WALK_416.L.wav"
+    - label: "Earth 2"
+      files:
+        - "github_samples3/original/BOOT_DIRT_WALK_KMR81.R.wav"
+        - "github_samples3/reconstruido/BOOT_DIRT_WALK_KMR81.R.wav"
+    - label: "Other 1"
+      files:
+        - "github_samples3/original/SNEAK_SNOW_SWEET_WALK_KMR81.R.wav"
+        - "github_samples3/reconstruido/SNEAK_SNOW_SWEET_WALK_KMR81.R.wav"
+    - label: "Other 2"
+      files:
+        - "github_samples3/original/SNEAK_WATER_SWEET_WALK_KMR81.R.wav"
+        - "github_samples3/reconstruido/SNEAK_WATER_SWEET_WALK_KMR81.R.wav"
+
+mixes:
+  title: "Generated material mixes"
+  note: "New Foley textures created by blending the latent characteristics of two materials."
+  base: "/foley-vae"
+  columns:
+    - "Generated mix"
+  rows:
+    - label: "Asphalt + wood"
+      files:
+        - "github_samples3/mezcla/mezcla_ASPH_CREAK.wav"
+    - label: "Asphalt + mud"
+      files:
+        - "github_samples3/mezcla/mezcla_ASPH_DIRT.wav"
+    - label: "Asphalt + wood"
+      files:
+        - "github_samples3/mezcla/mezcla_ASPH_H6.wav"
+    - label: "Carpet + grass"
+      files:
+        - "github_samples3/mezcla/mezcla_CARP1_GRASS.wav"
+    - label: "Carpet + wood"
+      files:
+        - "github_samples3/mezcla/mezcla_CARP1_HW4.wav"
+    - label: "Carpet + water"
+      files:
+        - "github_samples3/mezcla/mezcla_CARP1_WATER.wav"
+    - label: "Mud + rocks"
+      files:
+        - "github_samples3/mezcla/mezcla_DIRT_ROCKS.wav"
+    - label: "Mud + wood"
+      files:
+        - "github_samples3/mezcla/mezcla_DIRT_TILE.wav"
+    - label: "Grass + gravel"
+      files:
+        - "github_samples3/mezcla/mezcla_GRASS_GRAVEL.wav"
+    - label: "Grass + wood"
+      files:
+        - "github_samples3/mezcla/mezcla_GRASS_H1.wav"
+    - label: "Wood + snow"
+      files:
+        - "github_samples3/mezcla/mezcla_H3_SNOW.wav"
+    - label: "Wood + puddle"
+      files:
+        - "github_samples3/mezcla/mezcla_H4_PUDDLE.wav"
+    - label: "Wood + linoleum"
+      files:
+        - "github_samples3/mezcla/mezcla_H5 DOCK_lino.wav"
+    - label: "Marble + wood"
+      files:
+        - "github_samples3/mezcla/mezcla_MARBLE_H3.wav"
+    - label: "Metal + concrete"
+      files:
+        - "github_samples3/mezcla/mezcla_METAL1_CONC .wav"
+    - label: "Metal + wood"
+      files:
+        - "github_samples3/mezcla/mezcla_METAL1_H1.wav"
+    - label: "Metal + puddle"
+      files:
+        - "github_samples3/mezcla/mezcla_METAL1_PUDDLE.wav"
+    - label: "Wood + rocks"
+      files:
+        - "github_samples3/mezcla/mezcla_TILE_ROCKS.wav"

@@ -1,0 +1,16 @@
+---
+layout: default
+---
+{%- include project-hero.html -%}
+
+<article class="project-body">
+  {{ content }}
+
+  {%- if page.audio_data and page.data_file -%}
+    {%- assign data = site.data[page.data_file] -%}
+    {%- for block_name in page.audio_data -%}
+      {%- assign matrix = data[block_name] -%}
+      {%- if matrix -%}{%- include audio-matrix.html matrix=matrix -%}{%- endif -%}
+    {%- endfor -%}
+  {%- endif -%}
+</article>

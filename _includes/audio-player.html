@@ -1,0 +1,5 @@
+{%- comment -%} Single standalone clip. Params: src (page-relative), caption (opt). {%- endcomment -%}
+<figure class="audio-player">
+  <audio controls preload="none"><source src="{{ include.src }}" type="audio/wav"></audio>
+  {%- if include.caption -%}<figcaption>{{ include.caption }}</figcaption>{%- endif -%}
+</figure>

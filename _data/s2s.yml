@@ -1,0 +1,16 @@
+paired:
+  title: "Paired samples — test vs. reference"
+  note: "Each translated-and-cloned output beside the human reference shown to listeners in the subjective test."
+  base: "/s2s/audios"
+  columns:
+    - "Translated + cloned"
+    - "Reference"
+  rows:
+    - label: "Sample 3"
+      files:
+        - "3.wav"
+        - "ref3.wav"
+    - label: "Sample 4"
+      files:
+        - "4.wav"
+        - "ref4.wav"

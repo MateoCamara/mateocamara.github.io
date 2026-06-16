@@ -1,0 +1,5 @@
+{%- comment -%} Params: src (page-relative, like a Markdown image), alt, caption (opt). {%- endcomment -%}
+<figure class="figure">
+  <img src="{{ include.src }}" alt="{{ include.alt }}" loading="lazy">
+  {%- if include.caption -%}<figcaption>{{ include.caption }}</figcaption>{%- endif -%}
+</figure>

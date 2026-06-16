@@ -1,0 +1,18 @@
+{%- comment -%}
+  Signature waveform divider. Deterministic bar heights (no JS, no randomness),
+  with a short accent "playhead" lead at the start. Decorative — hidden from AT.
+{%- endcomment -%}
+{%- assign bars = 100 -%}
+{%- assign lead = 15 -%}
+<svg class="waveform" viewBox="0 0 1200 44" preserveAspectRatio="none" role="presentation" aria-hidden="true" focusable="false">
+  {%- for i in (0..bars) limit: bars -%}
+    {%- assign sq = i | times: i | times: 31 -%}
+    {%- assign lin = i | times: 17 -%}
+    {%- assign sum = sq | plus: lin | plus: 7 -%}
+    {%- assign h = sum | modulo: 32 | plus: 5 -%}
+    {%- assign gap = 44 | minus: h -%}
+    {%- assign y = gap | divided_by: 2.0 -%}
+    {%- assign x = i | times: 12 -%}
+    <rect class="{% if i < lead %}lead{% endif %}" x="{{ x }}" y="{{ y }}" width="6" height="{{ h }}" rx="2"/>
+  {%- endfor -%}
+</svg>

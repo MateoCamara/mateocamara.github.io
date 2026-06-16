@@ -1,0 +1,9 @@
+{%- comment -%} Params: id (YouTube video id), title (opt). Lazy iframe. {%- endcomment -%}
+<div class="embed">
+  <div class="embed__frame">
+    <iframe src="https://www.youtube-nocookie.com/embed/{{ include.id }}"
+            title="{{ include.title | default: 'Video' }}"
+            loading="lazy" allowfullscreen
+            allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+  </div>
+</div>

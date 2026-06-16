@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="refresh" content="0; url={{ page.redirect_to }}">
+  <link rel="canonical" href="{{ page.redirect_to }}">
+  <meta name="robots" content="noindex">
+  <title>{{ page.title | default: site.title }}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Space+Grotesk:wght@600&family=Space+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
+  <script>window.location.replace("{{ page.redirect_to }}");</script>
+</head>
+<body class="landing">
+  <main class="landing__card">
+    <h1>{{ page.title | default: site.title }}</h1>
+    <p class="landing__redirect">
+      Redirecting to <a href="{{ page.redirect_to }}">mateocamara.com</a> — or pick a research demo:
+    </p>
+    <nav aria-label="Research demos">
+      <ul class="landing__list">
+        {%- for p in page.projects -%}
+          <li><a href="{{ p.url | relative_url }}">{{ p.name }}</a></li>
+        {%- endfor -%}
+      </ul>
+    </nav>
+  </main>
+</body>
+</html>

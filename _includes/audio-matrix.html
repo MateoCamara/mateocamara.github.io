@@ -1,0 +1,38 @@
+{%- comment -%}
+  Renders one comparison block. Expects: include.matrix = a block object with
+    title (opt), note (opt), base, columns[], rows[] (each: label, files[])
+  File paths are joined to base and piped through relative_url so they resolve
+  from any folder depth. Empty/blank file entries render an em dash.
+{%- endcomment -%}
+{%- assign m = include.matrix -%}
+<section class="audio-matrix">
+  {%- if m.title -%}<h3 class="audio-matrix__title">{{ m.title }}</h3>{%- endif -%}
+  {%- if m.note -%}<p class="audio-matrix__note">{{ m.note }}</p>{%- endif -%}
+  <div class="audio-matrix__scroll">
+    <table class="audio-matrix__table">
+      <thead>
+        <tr>
+          <th class="audio-matrix__corner" scope="col"><span class="sr-only">Example</span></th>
+          {%- for col in m.columns -%}<th scope="col">{{ col }}</th>{%- endfor -%}
+        </tr>
+      </thead>
+      <tbody>
+        {%- for row in m.rows -%}
+          <tr>
+            <th scope="row" class="audio-matrix__rowlabel">{{ row.label }}</th>
+            {%- for f in row.files -%}
+              <td>
+                {%- if f and f != "" -%}
+                  {%- assign src = m.base | append: "/" | append: f -%}
+                  <audio controls preload="none"><source src="{{ src | relative_url }}" type="audio/wav"></audio>
+                {%- else -%}
+                  <span class="audio-matrix__empty" aria-hidden="true">—</span>
+                {%- endif -%}
+              </td>
+            {%- endfor -%}
+          </tr>
+        {%- endfor -%}
+      </tbody>
+    </table>
+  </div>
+</section>

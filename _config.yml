@@ -1,0 +1,45 @@
+# Site
+title: Mateo Cámara
+description: >-
+  Research demos in neural audio synthesis and signal processing —
+  Universidad Politécnica de Madrid.
+author: Mateo Cámara
+url: "https://mateocamara.github.io"
+baseurl: ""          # user site served at the domain root — must stay empty
+lang: en
+
+# Build (GitHub Pages default engine; no remote/gem theme so our local
+# _layouts and _includes are the only source of styling)
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+  syntax_highlighter: rouge
+
+# Auto-assign the project layout per folder so pages need minimal front matter.
+# The root index.md overrides this with `layout: redirect`.
+defaults:
+  - scope: { path: "" }
+    values: { layout: default }
+  - scope: { path: "phase-vae" }
+    values: { layout: project }
+  - scope: { path: "foley-vae" }
+    values: { layout: project }
+  - scope: { path: "pink-trombone" }
+    values: { layout: project }
+  - scope: { path: "neural-pink-trombone" }
+    values: { layout: project }
+  - scope: { path: "neural-sound-effects" }
+    values: { layout: project }
+  - scope: { path: "s2s" }
+    values: { layout: project }
+  - scope: { path: "expanding-frontiers" }
+    values: { layout: project }
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - .gitignore
+  - "*.md~"
