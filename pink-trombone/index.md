@@ -1,5 +1,5 @@
 ---
-title: "Parameter Optimization for a Physical Model of the Vocal System"
+title: "Parameter Optimisation for a Physical Model of the Vocal System"
 eyebrow: "Pink Trombone"
 authors:
   - Mateo Cámara
@@ -11,10 +11,25 @@ status:
 venue: "EURASIP J. Audio Speech Music Process."
 year: 2025
 links:
-  paper: "https://link.springer.com/article/10.1186/s13636-025-00414-5"
+  paper: "https://doi.org/10.1186/s13636-025-00414-5"
   demo: "https://mateocamara.com/pink-trombone/"
-  survey: "https://www.mateocamara.com/pruebas-subjetivas"
   model: "/pink-trombone/visqol_model/libsvm_svr_pinktrombone_model.txt"
+doi: "10.1186/s13636-025-00414-5"
+reference: >-
+  M. Cámara, J. L. Blanco and J. D. Reiss, "Parameter optimisation for a physical model
+  of the vocal system," EURASIP Journal on Audio, Speech, and Music Processing,
+  vol. 2025, art. 27, 2025.
+bibtex: |
+  @article{camara2025parameter,
+    title   = {Parameter optimisation for a physical model of the vocal system},
+    author  = {C{\'a}mara, Mateo and Blanco, Jos{\'e} Luis and Reiss, Joshua D.},
+    journal = {EURASIP Journal on Audio, Speech, and Music Processing},
+    volume  = {2025},
+    number  = {1},
+    pages   = {27},
+    year    = {2025},
+    doi     = {10.1186/s13636-025-00414-5}
+  }
 abstract: >-
   We evaluate black-box and grey-box optimization of the parameters of a simplified
   physical synthesizer — the Pink Trombone — to emulate male and female vocal tracts
@@ -63,7 +78,6 @@ After installing ViSQOL (see its [user guide](https://github.com/google/visqol))
 
 ## The listening test
 
-The subjective evaluation ran as a MUSHRA test on
-[Go Listen](https://www.mateocamara.com/pruebas-subjetivas) (in Spanish — your browser
-can translate it). The full questionnaire, translated to English, is documented in the
+The subjective evaluation ran as a MUSHRA test on the
+[Go Listen](https://golisten.ucd.ie/task/mushra-test/655e4aa4f1a04554f996bc02) platform, in Spanish. The full questionnaire, translated to English, is documented in the
 [test appendix](questionnaire/).

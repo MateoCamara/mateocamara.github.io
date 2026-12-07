@@ -1,232 +1,101 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pink Trombone - Acoustic Landmark Analysis</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+---
+layout: project
+title: "Acoustic Landmark Detector based on Conformer and HuBERT"
+eyebrow: "Acoustic landmarks"
+authors:
+  - Mateo Cámara
+  - José Luis Blanco
+  - Juan Ignacio Godino-Llorente
+  - Jeung-Yoon Choi
+  - Stefanie Shattuck-Hufnagel
+affiliation: "Universidad Politécnica de Madrid · Massachusetts Institute of Technology"
+status:
+  - Published
+venue: "Interspeech"
+year: 2026
+links:
+  paper: "https://doi.org/10.21437/Interspeech.2026-1386"
+  arxiv: "https://arxiv.org/abs/2606.23228"
+  code: "https://github.com/MateoCamara/conformer-landmark-detector"
+  models: "https://huggingface.co/mcamara/conformer-landmark-detector"
+doi: "10.21437/Interspeech.2026-1386"
+reference: >-
+  M. Cámara, J. L. Blanco, J. I. Godino-Llorente, J.-Y. Choi and S. Shattuck-Hufnagel,
+  "Acoustic Landmark Detector based on Conformer and HuBERT," in Proc. Interspeech 2026,
+  pp. 1544–1548, 2026.
+bibtex: |
+  @inproceedings{camara2026detector,
+    title     = {Acoustic Landmark Detector based on {Conformer} and {HuBERT}},
+    author    = {C{\'a}mara, Mateo and Blanco, Jos{\'e} Luis and Godino-Llorente, Juan Ignacio and Choi, Jeung-Yoon and Shattuck-Hufnagel, Stefanie},
+    booktitle = {Interspeech 2026},
+    pages     = {1544--1548},
+    year      = {2026},
+    doi       = {10.21437/Interspeech.2026-1386}
+  }
+abstract: >-
+  Acoustic landmarks (abrupt acoustic changes tied to speech events) offer a
+  linguistically grounded representation for speech analysis. We study automatic
+  landmark detection with Conformer models, evaluating 14 configurations spanning
+  architecture, loss, label representation, feature extractor, and data conditions on
+  1,839 manually annotated utterances with eight landmark types. We propose Gaussian soft
+  labels with per-class temporal spread (σ = 10–20 ms), improving F1@20 ms by 7.0%
+  absolute vs. hard labels by modeling annotation variability. Frozen HuBERT features
+  perform best without fine-tuning (F1@20 ms = 0.77). Stops and fricatives are reliable
+  (F1 > 0.80), while vowels remain challenging (F1 ≈ 0.55). On our corpus, our system
+  reaches a 13.8% Landmark Error Rate (LER). This is not directly comparable to
+  AutoLandmark (31.3%) or SpeechMark (56.5%), evaluated on a different corpus and metric.
+  Per-class trends show detectability increases with event abruptness, consistent with
+  Stevens' theory.
+---
 
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
-            color: #eee;
-            min-height: 100vh;
-            padding: 20px;
-        }
+<h2>Code and models</h2>
+<ul>
+  <li><a href="https://github.com/MateoCamara/conformer-landmark-detector">conformer-landmark-detector</a>: training, evaluation and inference code.</li>
+  <li><a href="https://huggingface.co/mcamara/conformer-landmark-detector">mcamara/conformer-landmark-detector</a>: weights trained on the annotated corpus.</li>
+  <li><a href="https://huggingface.co/mcamara/conformer-landmark-detector-synthetic-pretrained">mcamara/conformer-landmark-detector-synthetic-pretrained</a>: weights pretrained on synthetic speech and fine-tuned on the annotated corpus.</li>
+</ul>
+<p>The synthetic pretraining data come from our companion Interspeech 2026 paper,
+<a href="https://mateocamara.com/lexi-challenging-words/">An Acoustic Landmark Database of the English Lexicon via Articulatory Synthesis</a>.</p>
 
-        .container {
-            max-width: 1400px;
-            margin: 0 auto;
-        }
+<h2>Landmark examples</h2>
+<p>Words synthesized with the Pink Trombone, grouped by phonetic category. Each card plays
+the word and shows its waveform and its spectrogram with the landmarks marked.</p>
 
-        header {
-            text-align: center;
-            padding: 40px 20px;
-            margin-bottom: 40px;
-        }
-
-        h1 {
-            font-size: 2.5em;
-            margin-bottom: 10px;
-            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .subtitle {
-            color: #888;
-            font-size: 1.2em;
-        }
-
-        .legend {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 15px;
-            margin: 30px 0;
-            padding: 20px;
-            background: rgba(255,255,255,0.05);
-            border-radius: 10px;
-        }
-
-        .legend-item {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 0.9em;
-        }
-
-        .legend-color {
-            width: 20px;
-            height: 20px;
-            border-radius: 4px;
-        }
-
-        .category {
-            margin-bottom: 50px;
-        }
-
-        .category-header {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            margin-bottom: 25px;
-            padding-bottom: 15px;
-            border-bottom: 2px solid #333;
-        }
-
-        .category-number {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: bold;
-        }
-
-        .category-title {
-            font-size: 1.5em;
-        }
-
-        .category-description {
-            color: #888;
-            font-size: 0.95em;
-        }
-
-        .words-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(600px, 1fr));
-            gap: 25px;
-        }
-
-        .word-card {
-            background: rgba(255,255,255,0.03);
-            border-radius: 15px;
-            overflow: hidden;
-            transition: transform 0.3s, box-shadow 0.3s;
-            border: 1px solid rgba(255,255,255,0.1);
-        }
-
-        .word-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-        }
-
-        .word-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 15px 20px;
-            background: rgba(255,255,255,0.05);
-        }
-
-        .word-title {
-            font-size: 1.4em;
-            font-weight: bold;
-        }
-
-        .word-title.long-vowel {
-            color: #f39c12;
-        }
-
-        .word-title.long-vowel::after {
-            content: ' (2x duration)';
-            font-size: 0.6em;
-            color: #888;
-        }
-
-        .word-duration {
-            color: #888;
-            font-size: 0.9em;
-        }
-
-        .audio-player {
-            padding: 15px 20px;
-            background: rgba(0,0,0,0.2);
-        }
-
-        .audio-player audio {
-            width: 100%;
-            height: 40px;
-        }
-
-        .visualizations {
-            padding: 15px;
-        }
-
-        .viz-container {
-            margin-bottom: 15px;
-        }
-
-        .viz-label {
-            font-size: 0.85em;
-            color: #888;
-            margin-bottom: 8px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        .viz-container img {
-            width: 100%;
-            border-radius: 8px;
-            background: white;
-        }
-
-        .landmarks-info {
-            padding: 15px 20px;
-            background: rgba(255,255,255,0.02);
-            border-top: 1px solid rgba(255,255,255,0.05);
-        }
-
-        .landmarks-list {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-
-        .landmark-badge {
-            padding: 4px 10px;
-            border-radius: 15px;
-            font-size: 0.85em;
-            font-weight: 500;
-        }
-
-        footer {
-            text-align: center;
-            padding: 40px 20px;
-            color: #666;
-            margin-top: 50px;
-            border-top: 1px solid #333;
-        }
-
-        @media (max-width: 700px) {
-            .words-grid {
-                grid-template-columns: 1fr;
-            }
-
-            h1 {
-                font-size: 1.8em;
-            }
-        }
-    </style>
-</head>
-<body>
-    <div class="container">
-        <header>
-            <h1>Pink Trombone Acoustic Landmark Analysis</h1>
-            <p class="subtitle">Synthesized speech with automatic landmark detection</p>
-        </header>
-
-        <div class="legend">
+<div class="lm-viewer">
+<style>
+.lm-viewer .legend {display: flex; flex-wrap: wrap; justify-content: center; gap: 15px; margin: 30px 0; padding: 20px; background: rgba(255,255,255,0.05); border-radius: 10px;}
+.lm-viewer .legend-item {display: flex; align-items: center; gap: 8px; font-size: 0.9em;}
+.lm-viewer .legend-color {width: 20px; height: 20px; border-radius: 4px;}
+.lm-viewer .category {margin-bottom: 50px;}
+.lm-viewer .category-header {display: flex; align-items: center; gap: 15px; margin-bottom: 25px; padding-bottom: 15px; border-bottom: 2px solid #333;}
+.lm-viewer .category-number {background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold;}
+.lm-viewer .category-title {font-size: 1.5em;}
+.lm-viewer .category-description {color: #888; font-size: 0.95em;}
+.lm-viewer .words-grid {display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 520px), 1fr)); gap: 25px;}
+.lm-viewer .word-card {background: rgba(255,255,255,0.03); border-radius: 15px; overflow: hidden; transition: transform 0.3s, box-shadow 0.3s; border: 1px solid rgba(255,255,255,0.1);}
+.lm-viewer .word-card:hover {transform: translateY(-5px); box-shadow: 0 10px 30px rgba(0,0,0,0.3);}
+.lm-viewer .word-header {display: flex; align-items: center; justify-content: space-between; padding: 15px 20px; background: rgba(255,255,255,0.05);}
+.lm-viewer .word-title {font-size: 1.4em; font-weight: bold;}
+.lm-viewer .word-title.long-vowel {color: #f39c12;}
+.lm-viewer .word-title.long-vowel::after {content: ' (2x duration)'; font-size: 0.6em; color: #888;}
+.lm-viewer .word-duration {color: #888; font-size: 0.9em;}
+.lm-viewer .audio-player {padding: 15px 20px; background: rgba(0,0,0,0.2);}
+.lm-viewer .audio-player audio {width: 100%; height: 40px;}
+.lm-viewer .visualizations {padding: 15px;}
+.lm-viewer .viz-container {margin-bottom: 15px;}
+.lm-viewer .viz-label {font-size: 0.85em; color: #888; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 1px;}
+.lm-viewer .viz-container img {width: 100%; border-radius: 8px; background: white;}
+.lm-viewer .landmarks-info {padding: 15px 20px; background: rgba(255,255,255,0.02); border-top: 1px solid rgba(255,255,255,0.05);}
+.lm-viewer .landmarks-list {display: flex; flex-wrap: wrap; gap: 8px;}
+.lm-viewer .landmark-badge {padding: 4px 10px; border-radius: 15px; font-size: 0.85em; font-weight: 500;}
+@media (max-width: 700px) {
+  .lm-viewer .words-grid {grid-template-columns: 1fr;}
+}
+.lm-viewer .audio-player {margin: 0; max-width: none;}
+.lm-viewer .legend {margin: 0 0 30px;}
+.lm-viewer img {display: block;}
+</style>
+<div class="legend">
             <div class="legend-item">
                 <div class="legend-color" style="background: #2ecc71"></div>
                 <span>V - Vowel</span>
@@ -248,16 +117,11 @@
                 <span>G - Glide</span>
             </div>
         </div>
+<div id="categories"></div>
+</div>
 
-        <div id="categories"></div>
-
-        <footer>
-            <p>Generated with Pink Trombone vocal tract synthesizer</p>
-            <p>Landmark detection based on phoneme articulation analysis</p>
-        </footer>
-    </div>
-
-    <script>
+{% raw %}
+<script>
         const categoryDescriptions = {
             '1_stop_consonants': 'Closure and release landmarks for stop consonants (p, t, k, b, d, g)',
             '2_fricatives': 'Onset and offset of frication (s, z, f, v)',
@@ -368,5 +232,4 @@
 
         init();
     </script>
-</body>
-</html>
+{% endraw %}

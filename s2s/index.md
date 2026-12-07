@@ -1,5 +1,5 @@
 ---
-title: "Open-source multilingual translation & cloned speech synthesis"
+title: "Open-Source System for Multilingual Translation and Cloned Speech Synthesis"
 eyebrow: "Speech-to-speech"
 authors:
   - Mateo Cámara
@@ -8,11 +8,30 @@ authors:
   - José Luis Blanco
 affiliation: "Universidad Politécnica de Madrid"
 status:
+  - Published
   - Open source
-venue: "Forum Acusticum / Euronoise"
+venue: "Forum Acusticum / EuroNoise"
 year: 2025
 links:
+  paper: "https://doi.org/10.61782/fa.2025.0659"
   arxiv: "https://arxiv.org/abs/2507.02530"
+  code: "https://github.com/MateoCamara/speech-translator-with-voice-cloning"
+doi: "10.61782/fa.2025.0659"
+reference: >-
+  M. Cámara, J. Gutiérrez, M. P. Daza and J. L. Blanco, "Open-Source System for
+  Multilingual Translation and Cloned Speech Synthesis," in Proceedings of the 11th
+  Convention of the European Acoustics Association, Forum Acusticum / EuroNoise 2025,
+  pp. 2129–2136, 2025.
+bibtex: |
+  @inproceedings{camara2025opensource,
+    title     = {Open-Source System for Multilingual Translation and Cloned Speech Synthesis},
+    author    = {C{\'a}mara, Mateo and Guti{\'e}rrez, Juan and Daza, Mar{\'i}a Pilar and Blanco, Jos{\'e} Luis},
+    booktitle = {Proceedings of the 11th Convention of the European Acoustics Association, Forum Acusticum / EuroNoise 2025},
+    publisher = {European Acoustics Association},
+    pages     = {2129--2136},
+    year      = {2025},
+    doi       = {10.61782/fa.2025.0659}
+  }
 abstract: >-
   We present an open-source system for multilingual translation and speech
   regeneration. Whisper handles speech recognition, with Voice Activity Detection to
@@ -31,6 +50,9 @@ Audio in → **Whisper** transcription with voice-activity detection → an **LL
 segments the transcript into complete sentences → a second **LLM** that translates them
 → a **voice-cloning TTS** that regenerates speech in the original speaker's voice. Every
 stage can run locally or through an API, so the system scales from a laptop to a server.
+
+The full pipeline is open source:
+[speech-translator-with-voice-cloning](https://github.com/MateoCamara/speech-translator-with-voice-cloning).
 
 ## Results
 

@@ -7,11 +7,28 @@ authors:
   - José Luis Blanco
 affiliation: "Universidad Politécnica de Madrid"
 status:
-  - Preprint
-venue: "AES Europe"
+  - Published
+venue: "AES 156th Convention, Madrid"
 year: 2024
 links:
+  paper: "https://aes2.org/publications/elibrary-page/?id=22596"
   arxiv: "https://arxiv.org/abs/2406.14379"
+  code: "https://github.com/MateoCamara/neural-pink-trombone"
+reference: >-
+  M. Cámara, F. Marcos and J. L. Blanco, "Decoding Vocal Articulations from Acoustic
+  Latent Representations," Audio Engineering Society 156th Convention, Madrid, Spain,
+  Express Paper 251, June 2024.
+bibtex: |
+  @inproceedings{camara2024decoding,
+    title     = {Decoding Vocal Articulations from Acoustic Latent Representations},
+    author    = {C{\'a}mara, Mateo and Marcos, Fernando and Blanco, Jos{\'e} Luis},
+    booktitle = {Audio Engineering Society Convention 156},
+    address   = {Madrid, Spain},
+    note      = {Express Paper 251},
+    month     = jun,
+    year      = {2024},
+    url       = {https://aes2.org/publications/elibrary-page/?id=22596}
+  }
 abstract: >-
   We present a neural encoder for acoustic-to-articulatory inversion built on the
   Pink Trombone synthesizer, whose parameters (tongue position, vocal-cord
@@ -47,19 +64,13 @@ interpretable as vocal-tract gestures rather than opaque features.
 
 {% include figure.html src="imgs/histogram.png" alt="Histogram of ViSQOL scores." caption="Distribution of ViSQOL scores (equivalent to Figure 2 in the paper)." %}
 
+## Code
+
+- [neural-pink-trombone](https://github.com/MateoCamara/neural-pink-trombone): training, generation and evaluation code for the paper.
+- [demo-neural-pink-trombone](https://github.com/MateoCamara/demo-neural-pink-trombone): a browser demo that records your voice and drives the Pink Trombone from the network's predictions.
+
 ## Listen
 
 For every example: the original human recording, then the reconstruction from each
 encoder's predicted parameters, in a *slow* variant (steady parameters) and a *fast*
 variant (up to 10 parameter changes across the utterance).
-
-## Cite
-
-```bibtex
-@article{camara2024decoding,
-  title   = {Decoding Vocal Articulations from Acoustic Latent Representations},
-  author  = {C{\'a}mara, Mateo and Marcos, Fernando and Blanco, Jos{\'e} Luis},
-  journal = {arXiv preprint arXiv:2406.14379},
-  year    = {2024}
-}
-```

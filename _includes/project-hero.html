@@ -24,11 +24,13 @@
   {%- if L -%}
     <div class="hero__actions">
       {%- if L.demo and L.demo != "" -%}<a class="btn btn--primary" href="{{ L.demo }}">Live demo <span class="btn__arrow">→</span></a>{%- endif -%}
-      {%- if L.arxiv and L.arxiv != "" -%}<a class="btn" href="{{ L.arxiv }}">arXiv</a>{%- endif -%}
       {%- if L.paper and L.paper != "" -%}<a class="btn" href="{{ L.paper }}">Paper</a>{%- endif -%}
+      {%- if L.arxiv and L.arxiv != "" -%}<a class="btn" href="{{ L.arxiv }}">arXiv</a>{%- endif -%}
       {%- if L.doi and L.doi != "" -%}<a class="btn" href="{{ L.doi }}">DOI</a>{%- endif -%}
       {%- if L.code and L.code != "" -%}<a class="btn" href="{{ L.code }}">Code</a>{%- endif -%}
       {%- if L.dataset and L.dataset != "" -%}<a class="btn" href="{{ L.dataset }}">Dataset</a>{%- endif -%}
+      {%- if L.models and L.models != "" -%}<a class="btn" href="{{ L.models }}">Models</a>{%- endif -%}
+      {%- if L.supplementary and L.supplementary != "" -%}<a class="btn" href="{{ L.supplementary }}">Supplementary</a>{%- endif -%}
       {%- if L.video and L.video != "" -%}<a class="btn" href="{{ L.video }}">Video</a>{%- endif -%}
       {%- if L.survey and L.survey != "" -%}<a class="btn" href="{{ L.survey }}">Listening test</a>{%- endif -%}
       {%- if L.model and L.model != "" -%}<a class="btn" href="{{ L.model | relative_url }}">SVR model</a>{%- endif -%}

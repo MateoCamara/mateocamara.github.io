@@ -1,12 +1,34 @@
 ---
-title: "Comparison of Phase Audio Processing Methods for Variational Autoencoders"
+title: "Phase-Aware Transformations in Variational Autoencoders for Audio Effects"
 eyebrow: "Audio VAEs · phase"
 authors:
   - Mateo Cámara
   - José Luis Blanco
 affiliation: "Universidad Politécnica de Madrid"
 status:
-  - Earlier work
+  - Published
+venue: "J. Audio Eng. Soc."
+year: 2022
+links:
+  paper: "https://doi.org/10.17743/jaes.2022.0042"
+  code: "https://github.com/MateoCamara/complex-vae"
+  dataset: "https://huggingface.co/datasets/mcamara/beats-with-different-tools-and-materials"
+doi: "10.17743/jaes.2022.0042"
+reference: >-
+  M. Cámara and J. L. Blanco, "Phase-Aware Transformations in Variational Autoencoders
+  for Audio Effects," Journal of the Audio Engineering Society, vol. 70, no. 9,
+  pp. 731–741, 2022.
+bibtex: |
+  @article{camara2022phase,
+    title   = {Phase-Aware Transformations in Variational Autoencoders for Audio Effects},
+    author  = {C{\'a}mara, Mateo and Blanco, Jos{\'e} Luis},
+    journal = {Journal of the Audio Engineering Society},
+    volume  = {70},
+    number  = {9},
+    pages   = {731--741},
+    year    = {2022},
+    doi     = {10.17743/jaes.2022.0042}
+  }
 abstract: >-
   This work analyzes how signal phase is handled in one of the most popular
   architectures for generative audio-effect synthesis: the Variational Autoencoder
@@ -25,6 +47,13 @@ audio_data:
   - phase_stft
   - phase_mclt
 ---
+
+## Code and data
+
+- [complex-vae](https://github.com/MateoCamara/complex-vae): the Complex VAE, with a complex-valued latent space.
+- [mclt-griffin-lim](https://github.com/MateoCamara/mclt-griffin-lim): Griffin–Lim phase reconstruction on MCLT magnitudes.
+- [MCLT-Spectrogram.js](https://github.com/MateoCamara/MCLT-Spectrogram.js): the forward MCLT in JavaScript, for the browser.
+- [Beats database](https://huggingface.co/datasets/mcamara/beats-with-different-tools-and-materials): the percussion hits used in the study.
 
 ## The comparison
 

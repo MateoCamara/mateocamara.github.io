@@ -1,5 +1,5 @@
 ---
-title: "Foley-VAE: generating film sound effects with AI"
+title: "Foley-VAE: generación de efectos de audio para cine con inteligencia artificial"
 eyebrow: "Foley-VAE"
 authors:
   - Mateo Cámara
@@ -7,11 +7,27 @@ authors:
 affiliation: "Universidad Politécnica de Madrid"
 status:
   - Published
-venue: "TecniAcústica"
+venue: "Tecniacústica"
 year: 2023
 links:
+  paper: "https://doi.org/10.67544/ta.2023.059"
   arxiv: "https://arxiv.org/abs/2310.15663"
   video: "https://www.youtube.com/watch?v=qtZIa1xbdBs"
+doi: "10.67544/ta.2023.059"
+reference: >-
+  M. Cámara and J. L. Blanco, "Foley-VAE: generación de efectos de audio para cine con
+  inteligencia artificial," in 54.º Congreso Español de Acústica (Tecniacústica 2023),
+  Sociedad Española de Acústica, pp. 743–749, 2023.
+bibtex: |
+  @inproceedings{camara2023foley,
+    title     = {Foley-{VAE}: generaci{\'o}n de efectos de audio para cine con inteligencia artificial},
+    author    = {C{\'a}mara, Mateo and Blanco, Jos{\'e} Luis},
+    booktitle = {54.{\textordmasculine} Congreso Espa{\~n}ol de Ac{\'u}stica (Tecniac{\'u}stica 2023)},
+    publisher = {Sociedad Espa{\~n}ola de Ac{\'u}stica},
+    pages     = {743--749},
+    year      = {2023},
+    doi       = {10.67544/ta.2023.059}
+  }
 abstract: >-
   We present an interface based on Variational Autoencoders, trained on a wide range of
   natural sounds, for the creative generation of Foley effects. The model runs in real

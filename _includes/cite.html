@@ -1,0 +1,33 @@
+{%- comment -%}
+  Citation block. Reads from front matter:
+    reference: one-line formatted reference (plain text)
+    doi:       bare DOI, linked under the reference
+    bibtex:    BibTeX entry (literal block)
+{%- endcomment -%}
+{%- if page.bibtex or page.reference -%}
+<section class="cite" id="cite">
+  <h2>Cite</h2>
+  {%- if page.reference -%}
+    <p class="cite__ref">{{ page.reference }}{% if page.doi %} <a href="https://doi.org/{{ page.doi }}">doi:{{ page.doi }}</a>{% endif %}</p>
+  {%- endif -%}
+  {%- if page.bibtex -%}
+    <div class="cite__bib">
+      <button class="cite__copy" type="button" data-copy-target="bibtex-{{ page.url | slugify }}">Copy BibTeX</button>
+      <pre><code id="bibtex-{{ page.url | slugify }}">{{ page.bibtex | strip | xml_escape }}</code></pre>
+    </div>
+    <script>
+      document.querySelectorAll('.cite__copy').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var el = document.getElementById(btn.getAttribute('data-copy-target'));
+          if (!el || !navigator.clipboard) return;
+          navigator.clipboard.writeText(el.textContent).then(function () {
+            var label = btn.textContent;
+            btn.textContent = 'Copied';
+            setTimeout(function () { btn.textContent = label; }, 1500);
+          });
+        });
+      });
+    </script>
+  {%- endif -%}
+</section>
+{%- endif -%}

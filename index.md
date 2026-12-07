@@ -10,4 +10,5 @@ projects:
   - { name: "Multilingual translation & cloned speech", url: "/s2s/" }
   - { name: "Neural audio synthesis for sound effects — scope review", url: "/neural-sound-effects/" }
   - { name: "Phase processing for audio VAEs", url: "/phase-vae/" }
+  - { name: "Acoustic landmark detector (Interspeech 2026)", url: "/acoustic-landmarks/" }
 ---
